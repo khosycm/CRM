@@ -1,768 +1,1138 @@
 <!DOCTYPE html>
 <html lang="id">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pendaftaran TK Islam Cendekia Muda</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <style>
-    body {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-    }
-
-
-    .glass-card {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      box-shadow: 0 20px 40px -15px rgba(49, 53, 86, 0.15);
-    }
-  </style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            tk: {
-              orange: '#EB6622',
-              blue: '#313556'
-            }
-          }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran TK Islam Cendekia Muda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <link rel="stylesheet" href="assets/form-wizard.css" />
+    <style>
+      :root {
+        --ink: #181d26;
+        --body: #333840;
+        --muted: #41454d;
+        --hairline: #dddddd;
+        --canvas: #ffffff;
+        --surface-soft: #f8fafc;
+        --accent: #fcab79;
+        --accent-ring: #b4520f;
+        --ring: rgba(180, 82, 15, 0.25);
+        --on-accent: #181d26;
+        --on-accent-soft: #5a3418;
+        --accent-soft: #fdeee2;
+        --accent-soft-border: #f6d5b8;
+        --danger: #aa2d00;
+        --danger-bg: #fdf3f2;
+        --danger-border: #fecaca;
+        --success: #006400;
+        --success-bg: #f0fdf4;
+        --success-border: #bbf7d0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Helvetica, Arial, sans-serif;
+        font-weight: 400;
+        line-height: 1.35;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 32px 24px 96px;
+      }
+      .page-head {
+        background: var(--accent);
+        color: var(--on-accent);
+        border-radius: 12px;
+        padding: 48px;
+        margin-bottom: 32px;
+      }
+      .page-head h1 {
+        font-size: 40px;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0;
+        margin: 0 0 8px;
+      }
+      .page-head-unit {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.5;
+        margin: 0 0 12px;
+        color: var(--on-accent-soft);
+      }
+      .page-head-note {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        margin: 0;
+        max-width: 62ch;
+        color: var(--on-accent-soft);
+      }
+      @media (max-width: 640px) {
+        .page-head {
+          padding: 32px 24px;
+        }
+        .page-head h1 {
+          font-size: 32px;
+        }
+        .page-head-unit {
+          font-size: 18px;
         }
       }
-    }
-  </script>
-</head>
-
-<body class="antialiased bg-slate-50 relative min-h-screen">
-  <!-- Fixed Background Container for SVGs -->
-  <div class="fixed inset-0 overflow-hidden z-0 pointer-events-none">
-    <!-- Top Left -->
-    <svg class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] opacity-80" viewBox="0 0 200 200"
-      xmlns="http://www.w3.org/2000/svg" style="animation: float 12s ease-in-out infinite;">
-      <path fill="#EB6622"
-        d="M51.6,-52.1C60.2,-43,55.8,-21.5,56.1,0.3C56.3,22.1,61.3,44.2,52.7,54.6C44.2,65.1,22.1,63.9,2.8,61C-16.5,58.2,-32.9,53.8,-44.9,43.3C-56.8,32.9,-64.3,16.5,-64.9,-0.6C-65.5,-17.7,-59.2,-35.3,-47.3,-44.3C-35.3,-53.3,-17.7,-53.7,1.9,-55.6C21.5,-57.6,43,-61.1,51.6,-52.1Z"
-        transform="translate(100 100)" />
-    </svg>
-    <!-- Bottom Right -->
-    <svg class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] opacity-80" viewBox="0 0 200 200"
-      xmlns="http://www.w3.org/2000/svg" style="animation: float 15s ease-in-out infinite reverse;">
-      <path fill="#313556"
-        d="M43.1,-13.7C49.7,6.2,44.5,30.2,26.6,45.3C8.7,60.3,-22,66.5,-42.9,52.8C-63.8,39.1,-74.9,5.6,-66.1,-17.3C-57.3,-40.3,-28.6,-52.6,-5.2,-50.9C18.3,-49.3,36.6,-33.5,43.1,-13.7Z"
-        transform="translate(100 100)" />
-    </svg>
-    <!-- Top Right -->
-    <svg class="absolute top-[10%] right-[-5%] w-[400px] h-[400px] opacity-70" viewBox="0 0 200 200"
-      xmlns="http://www.w3.org/2000/svg" style="animation: float 10s ease-in-out infinite 2s;">
-      <path fill="#EB6622"
-        d="M54.8,-20.6C60.1,-1.6,45.8,20.9,25.9,35.3C6,49.7,-19.6,55.9,-40.3,43.7C-61,31.4,-76.9,0.6,-69.3,-21.5C-61.8,-43.6,-30.9,-57.1,-3.1,-56.1C24.8,-55.1,49.6,-39.6,54.8,-20.6Z"
-        transform="translate(100 100)" />
-    </svg>
-    <!-- Bottom Left -->
-    <svg class="absolute bottom-[10%] left-[-5%] w-[450px] h-[450px] opacity-70" viewBox="0 0 200 200"
-      xmlns="http://www.w3.org/2000/svg" style="animation: float 18s ease-in-out infinite 1s;">
-      <path fill="#313556"
-        d="M35.4,-52.3C45.7,-48.5,53.6,-38.3,62.5,-26.3C71.5,-14.3,81.5,-0.6,81.9,13.3C82.3,27.2,73.1,41.3,62.1,53.4C51,65.5,38.1,75.6,24.4,76.6C10.8,77.6,-3.7,69.6,-17,63.2C-30.2,56.8,-42.4,52.1,-50.8,43.4C-59.3,34.8,-63.9,22.3,-64.2,10.2C-64.5,-2,-60.5,-13.9,-55.1,-24.8C-49.6,-35.8,-42.7,-45.7,-33.3,-49.8C-23.8,-53.9,-11.9,-52.3,0.3,-52.8C12.6,-53.3,25.2,-56,35.4,-52.3Z"
-        transform="translate(100 100)" />
-    </svg>
-  </div>
-
-  <style>
-    @keyframes float {
-      0% {
-        transform: translateY(0px) rotate(0deg) scale(1);
+      .alert {
+        display: none;
+        margin: 0 0 24px;
+        padding: 16px 20px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.45;
       }
-
-      33% {
-        transform: translateY(-30px) rotate(5deg) scale(1.05);
+      .alert.show {
+        display: block;
       }
-
-      66% {
-        transform: translateY(20px) rotate(-5deg) scale(0.95);
+      .alert i {
+        margin-right: 8px;
       }
-
-      100% {
-        transform: translateY(0px) rotate(0deg) scale(1);
+      .alert-error {
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+        color: var(--danger);
       }
-    }
-  </style>
+      .alert-success {
+        background: var(--success-bg);
+        border-color: var(--success-border);
+        color: var(--success);
+      }
+      .card {
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-soft-border);
+        border-radius: 12px;
+        padding: 32px;
+      }
+      .card + .card {
+        margin-top: 24px;
+      }
+      @media (max-width: 640px) {
+        .card {
+          padding: 24px;
+        }
+      }
+      .card-title {
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.35;
+        letter-spacing: 0.12px;
+        margin: 0 0 4px;
+      }
+      .card-title::after {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--accent-ring);
+        margin-top: 12px;
+      }
+      .card-sub {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: 0.16px;
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0 32px;
+      }
+      @media (min-width: 768px) {
+        .grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0 24px;
+      }
+      @media (min-width: 640px) {
+        .grid-4 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (min-width: 1024px) {
+        .grid-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .span-2 {
+        grid-column: 1 / -1;
+      }
+      @media (min-width: 1024px) {
+        .grid-4 .span-2 {
+          grid-column: span 2;
+        }
+      }
+      .field {
+        margin-bottom: 20px;
+      }
+      .field > label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+      .required {
+        color: var(--danger);
+        font-weight: 500;
+      }
+      .input,
+      .textarea,
+      select {
+        display: block;
+        width: 100%;
+        height: 44px;
+        padding: 12px 16px;
+        background: var(--canvas);
+        border: 1px solid var(--hairline);
+        border-radius: 6px;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.25;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .textarea {
+        height: auto;
+        min-height: 88px;
+        resize: vertical;
+      }
+      select {
+        appearance: none;
+        padding-right: 44px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2341454d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 16px;
+      }
+      .input:focus,
+      .textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent-ring);
+        box-shadow: 0 0 0 3px var(--ring);
+      }
+      .input.error,
+      .textarea.error,
+      select.error,
+      .file-input.error {
+        border-color: var(--danger);
+      }
+      .input:disabled,
+      select:disabled {
+        background-color: var(--surface-soft);
+        color: var(--muted);
+        cursor: not-allowed;
+      }
+      .input-group {
+        display: flex;
+      }
+      .input-group .input {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+      .suffix {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 16px;
+        border: 1px solid var(--hairline);
+        border-left: 0;
+        border-radius: 0 6px 6px 0;
+        background: var(--surface-soft);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .file-input {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .file-input::file-selector-button {
+        margin-right: 12px;
+        border: 1px solid var(--hairline);
+        background: var(--canvas);
+        color: var(--ink);
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .file-input::file-selector-button:hover {
+        background: var(--accent-soft-border);
+      }
+      .err-msg {
+        margin-top: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--danger);
+        display: none;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 28px;
+        min-height: 48px;
+        background: var(--accent);
+        color: var(--on-accent);
+        border: 1px solid var(--accent-ring);
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        cursor: pointer;
+        transition: filter 0.15s, opacity 0.15s;
+      }
+      .btn-primary:hover {
+        filter: brightness(0.94);
+      }
+      .btn-primary:active {
+        filter: brightness(0.86);
+      }
+      .btn-primary:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        filter: none;
+      }
+      .submit-row {
+        margin-top: 32px;
+      }
+      .hide {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <h1>Formulir Pendaftaran</h1>
+        <p class="page-head-unit">TK Islam Cendekia Muda</p>
+        <p class="page-head-note">
+          Isi formulir dengan lengkap dan benar. Kolom bertanda bintang merah (*) harus
+          diisi. Progres isian tersimpan otomatis di perangkat ini.
+        </p>
+      </header>
 
-  <!-- Scrollable Content Wrapper -->
-  <div class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 -col min-h-screen">
-    <div class="max-w-4xl w-full mx-auto">
-      <div class="glass-card rounded-3xl shadow-2xl overflow-hidden">
-        <div class="bg-tk-blue border-b-8 border-tk-orange p-10 text-white text-center relative overflow-hidden">
-          <div class="absolute top-0 left-0 w-full h-full bg-black opacity-10"></div>
-          <h1 class="text-4xl font-extrabold tracking-tight relative z-10">Formulir Pendaftaran</h1>
-          <p class="mt-3 text-orange-200 text-lg relative z-10 font-medium">TK Islam Cendekia Muda</p>
+      <main>
+        <form id="registrationForm" novalidate>
+        <input type="hidden" name="formType" value="TK" />
+        <input type="hidden" name="leadId" id="leadId" />
+        <input type="hidden" name="unitTujuan" id="unitTujuan" />
+
+        <div id="alertBox" class="alert"></div>
+
+        <nav class="wiz-stepper" data-wiz-stepper aria-label="Langkah pengisian formulir"></nav>
+
+        <div class="card wiz-step" data-step-label="Data Anak">
+          <h2 class="card-title">Data Anak</h2>
+          <p class="card-sub">Identitas lengkap calon peserta didik.</p>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Nama Lengkap Anak <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Nama Lengkap Anak" class="input" placeholder="Contoh: Muhammad Rayhan Ibrahim" required />
+              <div class="err-msg" data-for="Nama Lengkap Anak">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Nama Panggilan <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Nama Panggilan" class="input" placeholder="Contoh: Rayhan" required />
+              <div class="err-msg" data-for="Nama Panggilan">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Tempat Lahir <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Tempat Lahir" class="input" placeholder="Contoh: Bandung" required />
+              <div class="err-msg" data-for="Tempat Lahir">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Tanggal Lahir <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Tanggal Lahir" class="input flatpickr-date" placeholder="Contoh: 17/08/2015" required />
+              <div class="err-msg" data-for="Tanggal Lahir">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Jenis Kelamin <span class="required" aria-hidden="true">*</span></label>
+              <select name="Jenis Kelamin" required>
+                <option value="" disabled selected>-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+              <div class="err-msg" data-for="Jenis Kelamin">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Golongan Darah <span class="required" aria-hidden="true">*</span></label>
+              <select name="Gologan Darah" required>
+                <option value="" disabled selected>-- Pilih Golongan Darah --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="AB">AB</option>
+                <option value="O">O</option>
+              </select>
+              <div class="err-msg" data-for="Gologan Darah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Kelas <span class="required" aria-hidden="true">*</span></label>
+              <select name="Kelas" required>
+                <option value="" disabled selected>-- Pilih Kelas --</option>
+                <option value="PG">PG</option>
+                <option value="TK-A">TK-A</option>
+                <option value="TK-B">TK-B</option>
+              </select>
+              <div class="err-msg" data-for="Kelas">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Anak ke Berapa Berdasarkan KK <span class="required" aria-hidden="true">*</span></label>
+              <input type="number" name="Anak ke Berapa Berdasarkan KK" class="input" placeholder="Contoh: 1" required />
+              <div class="err-msg" data-for="Anak ke Berapa Berdasarkan KK">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Hobi <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Hobi" class="input" placeholder="Contoh: Membaca" required />
+              <div class="err-msg" data-for="Hobi">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Cita Cita <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Cita Cita" class="input" placeholder="Contoh: Dokter" required />
+              <div class="err-msg" data-for="Cita Cita">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>No. NIK <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="No. NIK" class="input" placeholder="Contoh: 3273123456789012" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka" required />
+              <div class="err-msg" data-for="No. NIK">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>No. Kartu Keluarga <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="No. Kartu Keluarga" class="input" placeholder="Contoh: 3273098765432109" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka" required />
+              <div class="err-msg" data-for="No. Kartu Keluarga">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>No. Akta Kelahiran <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="No. Akta Kelahiran" class="input" placeholder="Contoh: 3273-LU-12052010-0001" required />
+              <div class="err-msg" data-for="No. Akta Kelahiran">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Jumlah Saudara Kandung <span class="required" aria-hidden="true">*</span></label>
+              <input type="number" name="Jumlah Saudara Kandung" class="input" placeholder="Contoh: 1" required />
+              <div class="err-msg" data-for="Jumlah Saudara Kandung">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field span-2">
+              <label>Alamat Rumah <span class="required" aria-hidden="true">*</span></label>
+              <textarea name="Alamat Rumah" class="textarea" placeholder="Contoh: Jl. Cendekia No. 1, RT 01/RW 02" required></textarea>
+              <div class="err-msg" data-for="Alamat Rumah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>RT <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="RT" class="input" placeholder="Contoh: 01" required />
+              <div class="err-msg" data-for="RT">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>RW <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="RW" class="input" placeholder="Contoh: 01" required />
+              <div class="err-msg" data-for="RW">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Provinsi <span class="required" aria-hidden="true">*</span></label>
+              <select name="Provinsi" id="provinsi" required>
+                <option value="" disabled selected>-- Memuat Provinsi --</option>
+              </select>
+              <div class="err-msg" data-for="Provinsi">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Kab/Kota <span class="required" aria-hidden="true">*</span></label>
+              <select name="Kab/Kota" id="kota" required disabled>
+                <option value="" disabled selected>-- Pilih Provinsi Dahulu --</option>
+              </select>
+              <div class="err-msg" data-for="Kab/Kota">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Kecamatan <span class="required" aria-hidden="true">*</span></label>
+              <select name="Kecamatan" id="kecamatan" required disabled>
+                <option value="" disabled selected>-- Pilih Kab/Kota Dahulu --</option>
+              </select>
+              <div class="err-msg" data-for="Kecamatan">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Kelurahan <span class="required" aria-hidden="true">*</span></label>
+              <select name="Kelurahan" id="kelurahan" required disabled>
+                <option value="" disabled selected>-- Pilih Kecamatan Dahulu --</option>
+              </select>
+              <div class="err-msg" data-for="Kelurahan">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Kode POS <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Kode POS" class="input" placeholder="Contoh: 40291" required />
+              <div class="err-msg" data-for="Kode POS">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Jenis Tinggal <span class="required" aria-hidden="true">*</span></label>
+              <select name="Jenis Tinggal" id="jenis_tinggal_select" required>
+                <option value="" disabled selected>-- Pilih Jenis Tinggal --</option>
+                <option value="Bersama Orang Tua">Bersama Orang Tua</option>
+                <option value="Bersama Wali">Bersama Wali</option>
+                <option value="Kos">Kos</option>
+                <option value="Asrama">Asrama</option>
+                <option value="Panti Asuhan">Panti Asuhan</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <div class="err-msg" data-for="Jenis Tinggal">Field ini wajib diisi.</div>
+              <div id="jenis_tinggal_other_container" class="hide">
+                <input type="text" id="jenis_tinggal_other" class="input" placeholder="Sebutkan jenis tinggal lainnya" />
+              </div>
+            </div>
+
+            <div class="field span-2">
+              <label>Alat Transportasi ke Sekolah <span class="required" aria-hidden="true">*</span></label>
+              <select name="Alat Transportasi ke Sekolah" required>
+                <option value="" disabled selected>-- Pilih Transportasi --</option>
+                <option value="Jalan Kaki">Jalan Kaki</option>
+                <option value="Kendaraan Pribadi">Kendaraan Pribadi</option>
+                <option value="Kendaraan Umum">Kendaraan Umum</option>
+                <option value="Jemputan Sekolah (+ formulir tambahan)">Jemputan Sekolah (+ formulir tambahan)</option>
+                <option value="Kereta Api">Kereta Api</option>
+                <option value="Ojek">Ojek</option>
+                <option value="Becak">Becak</option>
+                <option value="Perahu/Sampan">Perahu/Sampan</option>
+                <option value="Sepeda">Sepeda</option>
+              </select>
+              <div class="err-msg" data-for="Alat Transportasi ke Sekolah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Jarak Tempat Tinggal ke Sekolah <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-group">
+                <input type="number" step="any" name="Jarak Tempat Tinggal ke Sekolah" class="input" placeholder="Contoh: 5" required />
+                <span class="suffix">km</span>
+              </div>
+              <div class="err-msg" data-for="Jarak Tempat Tinggal ke Sekolah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Waktu Tempuh <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-group">
+                <input type="number" name="Waktu Tempuh" class="input" placeholder="Contoh: 15" required />
+                <span class="suffix">menit</span>
+              </div>
+              <div class="err-msg" data-for="Waktu Tempuh">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Berat Badan <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-group">
+                <input type="number" step="any" name="Berat Badan" class="input" placeholder="Contoh: 25" required />
+                <span class="suffix">kg</span>
+              </div>
+              <div class="err-msg" data-for="Berat Badan">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Tinggi Badan <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-group">
+                <input type="number" step="any" name="Tinggi Badan" class="input" placeholder="Contoh: 120" required />
+                <span class="suffix">cm</span>
+              </div>
+              <div class="err-msg" data-for="Tinggi Badan">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Lingkar Kepala <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-group">
+                <input type="number" step="any" name="Lingkar Kepala" class="input" placeholder="Contoh: 50" required />
+                <span class="suffix">cm</span>
+              </div>
+              <div class="err-msg" data-for="Lingkar Kepala">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field span-2">
+              <label>Berkebutuhan Khusus <span class="required" aria-hidden="true">*</span></label>
+              <select name="Berkebutuhan Khusus" id="kebutuhan_khusus_select" required>
+                <option value="" disabled selected>-- Pilih Kebutuhan Khusus --</option>
+                <option value="Tidak Ada">Tidak Ada</option>
+                <option value="Tuna Daksa Ringan">Tuna Daksa Ringan</option>
+                <option value="Tuna Netra">Tuna Netra</option>
+                <option value="Tuna Rungu">Tuna Rungu</option>
+                <option value="Tuna Grahita Ringan">Tuna Grahita Ringan</option>
+                <option value="Tuna Grahita Sedang">Tuna Grahita Sedang</option>
+                <option value="Tuna Daksa Sedang">Tuna Daksa Sedang</option>
+                <option value="Tuna Laras">Tuna Laras</option>
+                <option value="Tuna Wicara">Tuna Wicara</option>
+                <option value="Tuna Ganda">Tuna Ganda</option>
+                <option value="Hiperaktif/ADHD">Hiperaktif/ADHD</option>
+                <option value="Cerdas Istimewa">Cerdas Istimewa</option>
+                <option value="Bakat Istimewa">Bakat Istimewa</option>
+                <option value="Kesulitan Belajar">Kesulitan Belajar</option>
+                <option value="Narkoba">Narkoba</option>
+                <option value="Indigo/Autis">Indigo/Autis</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <div class="err-msg" data-for="Berkebutuhan Khusus">Field ini wajib diisi.</div>
+              <div id="kebutuhan_khusus_other_container" class="hide">
+                <input type="text" id="kebutuhan_khusus_other" class="input" placeholder="Sebutkan kebutuhan khusus lainnya" />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <form id="registrationForm" class="p-8 sm:p-12 space-y-10">
-          <input type="hidden" name="formType" value="TK">
-          <input type="hidden" name="leadId" id="leadId">
-          <input type="hidden" name="unitTujuan" id="unitTujuan">
+        <div class="card wiz-step" data-step-label="Upload Dokumen">
+          <h2 class="card-title">Upload Dokumen</h2>
+          <p class="card-sub">
+            Berkas pendukung pendaftaran. Maksimal 5MB per berkas dan 25MB
+            total. Format PDF atau gambar.
+          </p>
 
-          <!-- Data Anak -->
-          <div>
-            <h2
-              class="text-2xl font-bold text-slate-800 border-b-2 border-tk-orange/20 pb-3 mb-6 flex items-center gap-2">
-              Data Anak</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <div class="sm:col-span-12"><label class="block text-sm font-medium text-slate-700">Nama Lengkap
-                  Anak <span class="text-red-500">*</span></label><input type="text" name="Nama Lengkap Anak"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: Muhammad Rayhan Ibrahim"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Nama
-                  Panggilan <span class="text-red-500">*</span></label><input type="text" name="Nama Panggilan"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: Rayhan"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Kelas <span
-                    class="text-red-500">*</span></label><select name="Kelas"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required>
-                  <option value="" disabled selected>-- Pilih Kelas --</option>
-                  <option value="PG">PG</option>
-                  <option value="TK-A">TK-A</option>
-                  <option value="TK-B">TK-B</option>
-                </select></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Tempat
-                  Lahir <span class="text-red-500">*</span></label><input type="text" name="Tempat Lahir"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: Bandung"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Tanggal
-                  Lahir <span class="text-red-500">*</span></label><input type="text" placeholder="Contoh: 17/08/2015"
-                  name="Tanggal Lahir"
-                  class="flatpickr-date mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Jenis Kelamin <span
-                    class="text-red-500">*</span></label>
-                <select name="Jenis Kelamin"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required>
-                  <option value="" disabled selected>-- Pilih Jenis Kelamin --</option>
-                  <option value="Laki-laki">Laki-laki</option>
-                  <option value="Perempuan">Perempuan</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Golongan
-                  Darah <span class="text-red-500">*</span></label>
-                <select name="Gologan Darah" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Golongan Darah --</option>
-                  <option value="A">A</option>
-                  <option value="B">B</option>
-                  <option value="AB">AB</option>
-                  <option value="O">O</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Hobi <span
-                    class="text-red-500">*</span></label><input type="text" name="Hobi"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: Membaca"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Cita Cita <span
-                    class="text-red-500">*</span></label><input type="text" name="Cita Cita"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: Dokter"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">No. NIK <span
-                    class="text-red-500">*</span></label><input type="text" name="No. NIK"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 3273123456789012" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">No. Kartu
-                  Keluarga <span class="text-red-500">*</span></label><input type="text" name="No. Kartu Keluarga"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 3273098765432109" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">No. Akta
-                  Kelahiran <span class="text-red-500">*</span></label><input type="text" name="No. Akta Kelahiran"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 3273-LU-12052010-0001"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Anak ke Berapa
-                  Berdasarkan KK <span class="text-red-500">*</span></label><input type="number"
-                  name="Anak ke Berapa Berdasarkan KK"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 1"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Jumlah Saudara
-                  Kandung <span class="text-red-500">*</span></label><input type="number" name="Jumlah Saudara Kandung"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 1"></div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Upload Kartu Keluarga <span class="required" aria-hidden="true">*</span></label>
+              <input type="file" name="Kartu Keluarga" class="file-input" accept="image/*,.pdf" required />
+              <div class="err-msg" data-for="Kartu Keluarga">Field ini wajib diisi.</div>
+            </div>
 
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Alamat
-                  Rumah <span class="text-red-500">*</span></label><textarea name="Alamat Rumah" rows="2"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: Jl. Cendekia No. 1, RT 01/RW 02"></textarea></div>
-              <div class="sm:col-span-3"><label class="block text-sm font-medium text-slate-700">RT <span
-                    class="text-red-500">*</span></label><input type="text" name="RT"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 01"></div>
-              <div class="sm:col-span-3"><label class="block text-sm font-medium text-slate-700">RW <span
-                    class="text-red-500">*</span></label><input type="text" name="RW"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 01"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Provinsi <span
-                    class="text-red-500">*</span></label>
-                <select name="Provinsi" id="provinsi"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required>
-                  <option value="" disabled selected>-- Memuat Provinsi --</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Kab/Kota <span
-                    class="text-red-500">*</span></label>
-                <select name="Kab/Kota" id="kota"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required disabled>
-                  <option value="" disabled selected>-- Pilih Provinsi Dahulu --</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Kecamatan <span
-                    class="text-red-500">*</span></label>
-                <select name="Kecamatan" id="kecamatan"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required disabled>
-                  <option value="" disabled selected>-- Pilih Kab/Kota Dahulu --</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Kelurahan <span
-                    class="text-red-500">*</span></label>
-                <select name="Kelurahan" id="kelurahan"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required disabled>
-                  <option value="" disabled selected>-- Pilih Kecamatan Dahulu --</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Kode POS <span
-                    class="text-red-500">*</span></label><input type="text" name="Kode POS"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 40291"></div>
+            <div class="field">
+              <label>Upload Akta Kelahiran <span class="required" aria-hidden="true">*</span></label>
+              <input type="file" name="Akta Kelahiran" class="file-input" accept="image/*,.pdf" required />
+              <div class="err-msg" data-for="Akta Kelahiran">Field ini wajib diisi.</div>
+            </div>
 
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Jenis Tinggal <span class="text-red-500">*</span></label>
-                <select name="Jenis Tinggal" id="jenis_tinggal_select" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Jenis Tinggal --</option>
-                  <option value="Bersama Orang Tua">Bersama Orang Tua</option>
-                  <option value="Bersama Wali">Bersama Wali</option>
-                  <option value="Kos">Kos</option>
-                  <option value="Asrama">Asrama</option>
-                  <option value="Panti Asuhan">Panti Asuhan</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-                <div id="jenis_tinggal_other_container" class="hidden mt-2">
-                  <input type="text" id="jenis_tinggal_other" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" placeholder="Sebutkan Jenis Tinggal Lainnya">
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Alat Transportasi ke Sekolah <span class="text-red-500">*</span></label>
-                <select name="Alat Transportasi ke Sekolah" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Transportasi --</option>
-                  <option value="Jalan Kaki">Jalan Kaki</option>
-                  <option value="Kendaraan Pribadi">Kendaraan Pribadi</option>
-                  <option value="Kendaraan Umum">Kendaraan Umum</option>
-                  <option value="Jemputan Sekolah (+ formulir tambahan)">Jemputan Sekolah (+ formulir tambahan)</option>
-                  <option value="Kereta Api">Kereta Api</option>
-                  <option value="Ojek">Ojek</option>
-                  <option value="Becak">Becak</option>
-                  <option value="Perahu/Sampan">Perahu/Sampan</option>
-                  <option value="Sepeda">Sepeda</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Jarak Tempat Tinggal ke Sekolah <span class="text-red-500">*</span></label>
-                <div class="relative mt-1.5">
-                  <input type="number" step="any" name="Jarak Tempat Tinggal ke Sekolah" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 pr-10 border transition-colors bg-white/50 focus:bg-white" required placeholder="Contoh: 5">
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"><span class="text-slate-500 sm:text-sm font-medium">km</span></div>
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Waktu Tempuh <span class="text-red-500">*</span></label>
-                <div class="relative mt-1.5">
-                  <input type="number" name="Waktu Tempuh" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 pr-14 border transition-colors bg-white/50 focus:bg-white" required placeholder="Contoh: 15">
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"><span class="text-slate-500 sm:text-sm font-medium">menit</span></div>
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Berat Badan <span class="text-red-500">*</span></label>
-                <div class="relative mt-1.5">
-                  <input type="number" step="any" name="Berat Badan" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 pr-10 border transition-colors bg-white/50 focus:bg-white" required placeholder="Contoh: 25">
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"><span class="text-slate-500 sm:text-sm font-medium">kg</span></div>
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Tinggi Badan <span class="text-red-500">*</span></label>
-                <div class="relative mt-1.5">
-                  <input type="number" step="any" name="Tinggi Badan" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 pr-10 border transition-colors bg-white/50 focus:bg-white" required placeholder="Contoh: 120">
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"><span class="text-slate-500 sm:text-sm font-medium">cm</span></div>
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Lingkar Kepala <span class="text-red-500">*</span></label>
-                <div class="relative mt-1.5">
-                  <input type="number" step="any" name="Lingkar Kepala" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 pr-10 border transition-colors bg-white/50 focus:bg-white" required placeholder="Contoh: 50">
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"><span class="text-slate-500 sm:text-sm font-medium">cm</span></div>
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Berkebutuhan Khusus <span class="text-red-500">*</span></label>
-                <select name="Berkebutuhan Khusus" id="kebutuhan_khusus_select" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Kebutuhan Khusus --</option>
-                  <option value="Tidak Ada">Tidak Ada</option>
-                  <option value="Tuna Daksa Ringan">Tuna Daksa Ringan</option>
-                  <option value="Tuna Netra">Tuna Netra</option>
-                  <option value="Tuna Rungu">Tuna Rungu</option>
-                  <option value="Tuna Grahita Ringan">Tuna Grahita Ringan</option>
-                  <option value="Tuna Grahita Sedang">Tuna Grahita Sedang</option>
-                  <option value="Tuna Daksa Sedang">Tuna Daksa Sedang</option>
-                  <option value="Tuna Laras">Tuna Laras</option>
-                  <option value="Tuna Wicara">Tuna Wicara</option>
-                  <option value="Tuna Ganda">Tuna Ganda</option>
-                  <option value="Hiperaktif/ADHD">Hiperaktif/ADHD</option>
-                  <option value="Cerdas Istimewa">Cerdas Istimewa</option>
-                  <option value="Bakat Istimewa">Bakat Istimewa</option>
-                  <option value="Kesulitan Belajar">Kesulitan Belajar</option>
-                  <option value="Narkoba">Narkoba</option>
-                  <option value="Indigo/Autis">Indigo/Autis</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-                <div id="kebutuhan_khusus_other_container" class="hidden mt-2">
-                  <input type="text" id="kebutuhan_khusus_other" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" placeholder="Sebutkan Kebutuhan Khusus Lainnya">
-                </div>
-              </div>
+            <div class="field">
+              <label>Upload KTP Ayah <span class="required" aria-hidden="true">*</span></label>
+              <input type="file" name="KTP Ayah" class="file-input" accept="image/*,.pdf" required />
+              <div class="err-msg" data-for="KTP Ayah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Upload KTP Ibu <span class="required" aria-hidden="true">*</span></label>
+              <input type="file" name="KTP Ibu" class="file-input" accept="image/*,.pdf" required />
+              <div class="err-msg" data-for="KTP Ibu">Field ini wajib diisi.</div>
             </div>
           </div>
+        </div>
 
-          <!-- Dokumen -->
-          <div>
-            <h2
-              class="text-2xl font-bold text-slate-800 border-b-2 border-tk-orange/20 pb-3 mb-6 flex items-center gap-2">
-              Upload Dokumen</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Upload Kartu
-                  Keluarga <span class="text-red-500">*</span></label><input type="file" name="Kartu Keluarga"
-                  class="mt-1 block w-full p-2 border border-slate-300 rounded-md" required></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Upload Akta
-                  Kelahiran <span class="text-red-500">*</span></label><input type="file" name="Akta Kelahiran"
-                  class="mt-1 block w-full p-2 border border-slate-300 rounded-md" required></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Upload KTP Ayah <span
-                    class="text-red-500">*</span></label><input type="file" name="KTP Ayah"
-                  class="mt-1 block w-full p-2 border border-slate-300 rounded-md" required accept="image/*,.pdf"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Upload KTP Ibu <span
-                    class="text-red-500">*</span></label><input type="file" name="KTP Ibu"
-                  class="mt-1 block w-full p-2 border border-slate-300 rounded-md" required accept="image/*,.pdf"></div>
+        <div class="card wiz-step" data-step-label="Data Ayah/Wali">
+          <h2 class="card-title">Data Ayah/Wali</h2>
+          <p class="card-sub">Informasi tentang ayah atau wali anak.</p>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Nama Ayah/Wali <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Nama Ayah/Wali" class="input" placeholder="Masukkan nama ayah/wali" required />
+              <div class="err-msg" data-for="Nama Ayah/Wali">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Tanggal Lahir Ayah <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Tanggal Lahir Ayah" class="input flatpickr-date" placeholder="Contoh: 17/08/2015" required />
+              <div class="err-msg" data-for="Tanggal Lahir Ayah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>No. NIK Ayah <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="No. NIK Ayah" class="input" placeholder="Contoh: 3273123456789012" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka" required />
+              <div class="err-msg" data-for="No. NIK Ayah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>No. Telepon Ayah <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" name="No. Telepon Ayah" class="input" placeholder="Contoh: 081234567890" pattern="[0-9]{10,14}" title="Harus terdiri dari 10-14 digit angka" required />
+              <div class="err-msg" data-for="No. Telepon Ayah">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Pekerjaan Ayah/Wali <span class="required" aria-hidden="true">*</span></label>
+              <select name="Pekerjaan Ayah/Wali" id="pekerjaan_ayah_select" required>
+                <option value="" disabled selected>-- Pilih Pekerjaan --</option>
+                <option value="Pegawai Negeri Sipil (PNS)">Pegawai Negeri Sipil (PNS)</option>
+                <option value="TNI/POLRI">TNI/POLRI</option>
+                <option value="Karyawan Swasta">Karyawan Swasta</option>
+                <option value="Wiraswasta">Wiraswasta</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <div class="err-msg" data-for="Pekerjaan Ayah/Wali">Field ini wajib diisi.</div>
+              <div id="pekerjaan_ayah_other_container" class="hide">
+                <input type="text" id="pekerjaan_ayah_other" class="input" placeholder="Sebutkan pekerjaan ayah/wali lainnya" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Penghasilan Ayah/Wali <span class="required" aria-hidden="true">*</span></label>
+              <select name="Penghasilan Ayah/Wali" required>
+                <option value="" disabled selected>-- Pilih Penghasilan --</option>
+                <option value="< Rp 3.000.000">&lt; Rp 3.000.000</option>
+                <option value="Rp 3.000.000 - Rp 5.000.000">Rp 3.000.000 - Rp 5.000.000</option>
+                <option value="Rp 5.000.000 - Rp 10.000.000">Rp 5.000.000 - Rp 10.000.000</option>
+                <option value="> Rp 10.000.000">&gt; Rp 10.000.000</option>
+              </select>
+              <div class="err-msg" data-for="Penghasilan Ayah/Wali">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Pendidikan Terakhir Ayah/Wali <span class="required" aria-hidden="true">*</span></label>
+              <select name="Pendidikan Terakhir Ayah/Wali" required>
+                <option value="" disabled selected>-- Pilih Pendidikan --</option>
+                <option value="SMA/SMK">SMA/SMK</option>
+                <option value="Diploma (D1-D4)">Diploma (D1-D4)</option>
+                <option value="Sarjana (S1)">Sarjana (S1)</option>
+                <option value="Magister (S2)">Magister (S2)</option>
+                <option value="Doktor (S3)">Doktor (S3)</option>
+              </select>
+              <div class="err-msg" data-for="Pendidikan Terakhir Ayah/Wali">Field ini wajib diisi.</div>
             </div>
           </div>
+        </div>
 
-          <!-- Data Ayah -->
-          <div>
-            <h2
-              class="text-2xl font-bold text-slate-800 border-b-2 border-tk-orange/20 pb-3 mb-6 flex items-center gap-2">
-              Data Ayah/Wali</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Nama
-                  Ayah/Wali <span class="text-red-500">*</span></label><input type="text" name="Nama Ayah/Wali"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Masukkan Nama Ayah/Wali"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Tanggal Lahir
-                  Ayah <span class="text-red-500">*</span></label><input type="text" placeholder="Contoh: 17/08/2015"
-                  name="Tanggal Lahir Ayah"
-                  class="flatpickr-date mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">No. NIK
-                  Ayah <span class="text-red-500">*</span></label><input type="text" name="No. NIK Ayah"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 3273123456789012" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka"></div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Pekerjaan Ayah/Wali <span class="text-red-500">*</span></label>
-                <select name="Pekerjaan Ayah/Wali" id="pekerjaan_ayah_select" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Pekerjaan --</option>
-                  <option value="Pegawai Negeri Sipil (PNS)">Pegawai Negeri Sipil (PNS)</option>
-                  <option value="TNI/POLRI">TNI/POLRI</option>
-                  <option value="Karyawan Swasta">Karyawan Swasta</option>
-                  <option value="Wiraswasta">Wiraswasta</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-                <div id="pekerjaan_ayah_other_container" class="hidden mt-2">
-                  <input type="text" id="pekerjaan_ayah_other" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" placeholder="Sebutkan Pekerjaan Ayah/Wali Lainnya">
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Penghasilan Ayah/Wali <span class="text-red-500">*</span></label>
-                <select name="Penghasilan Ayah/Wali" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Penghasilan --</option>
-                  <option value="< Rp 3.000.000">&lt; Rp 3.000.000</option>
-                  <option value="Rp 3.000.000 - Rp 5.000.000">Rp 3.000.000 - Rp 5.000.000</option>
-                  <option value="Rp 5.000.000 - Rp 10.000.000">Rp 5.000.000 - Rp 10.000.000</option>
-                  <option value="> Rp 10.000.000">&gt; Rp 10.000.000</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Pendidikan Terakhir Ayah/Wali <span class="text-red-500">*</span></label>
-                <select name="Pendidikan Terakhir Ayah/Wali" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Pendidikan --</option>
-                  <option value="SMA/SMK">SMA/SMK</option>
-                  <option value="Diploma (D1-D4)">Diploma (D1-D4)</option>
-                  <option value="Sarjana (S1)">Sarjana (S1)</option>
-                  <option value="Magister (S2)">Magister (S2)</option>
-                  <option value="Doktor (S3)">Doktor (S3)</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">No. Telepon
-                  Ayah <span class="text-red-500">*</span></label><input type="tel" name="No. Telepon Ayah"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 081234567890" pattern="[0-9]{10,14}" title="Harus terdiri dari 10-14 digit angka"></div>
+        <div class="card wiz-step" data-step-label="Data Ibu/Wali">
+          <h2 class="card-title">Data Ibu/Wali</h2>
+          <p class="card-sub">Informasi tentang ibu atau wali anak.</p>
 
+          <div class="grid-2">
+            <div class="field">
+              <label>Nama Ibu/Wali <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Nama Ibu/Wali" class="input" placeholder="Masukkan nama ibu/wali" required />
+              <div class="err-msg" data-for="Nama Ibu/Wali">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Tanggal Lahir Ibu <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="Tanggal Lahir Ibu" class="input flatpickr-date" placeholder="Contoh: 17/08/2015" required />
+              <div class="err-msg" data-for="Tanggal Lahir Ibu">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>No. NIK Ibu <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" name="No. NIK Ibu" class="input" placeholder="Contoh: 3273123456789012" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka" required />
+              <div class="err-msg" data-for="No. NIK Ibu">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>No. Telepon Ibu <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" name="No. Telepon Ibu" class="input" placeholder="Contoh: 081234567890" pattern="[0-9]{10,14}" title="Harus terdiri dari 10-14 digit angka" required />
+              <div class="err-msg" data-for="No. Telepon Ibu">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Pekerjaan Ibu/Wali <span class="required" aria-hidden="true">*</span></label>
+              <select name="Pekerjaan Ibu/Wali" id="pekerjaan_ibu_select" required>
+                <option value="" disabled selected>-- Pilih Pekerjaan --</option>
+                <option value="Pegawai Negeri Sipil (PNS)">Pegawai Negeri Sipil (PNS)</option>
+                <option value="TNI/POLRI">TNI/POLRI</option>
+                <option value="Karyawan Swasta">Karyawan Swasta</option>
+                <option value="Wiraswasta">Wiraswasta</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <div class="err-msg" data-for="Pekerjaan Ibu/Wali">Field ini wajib diisi.</div>
+              <div id="pekerjaan_ibu_other_container" class="hide">
+                <input type="text" id="pekerjaan_ibu_other" class="input" placeholder="Sebutkan pekerjaan ibu/wali lainnya" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Penghasilan Ibu/Wali <span class="required" aria-hidden="true">*</span></label>
+              <select name="Penghasilan Ibu/Wali" required>
+                <option value="" disabled selected>-- Pilih Penghasilan --</option>
+                <option value="< Rp 3.000.000">&lt; Rp 3.000.000</option>
+                <option value="Rp 3.000.000 - Rp 5.000.000">Rp 3.000.000 - Rp 5.000.000</option>
+                <option value="Rp 5.000.000 - Rp 10.000.000">Rp 5.000.000 - Rp 10.000.000</option>
+                <option value="> Rp 10.000.000">&gt; Rp 10.000.000</option>
+              </select>
+              <div class="err-msg" data-for="Penghasilan Ibu/Wali">Field ini wajib diisi.</div>
+            </div>
+
+            <div class="field">
+              <label>Pendidikan Terakhir Ibu/Wali <span class="required" aria-hidden="true">*</span></label>
+              <select name="Pendidikan Terakhir Ibu/Wali" required>
+                <option value="" disabled selected>-- Pilih Pendidikan --</option>
+                <option value="SMA/SMK">SMA/SMK</option>
+                <option value="Diploma (D1-D4)">Diploma (D1-D4)</option>
+                <option value="Sarjana (S1)">Sarjana (S1)</option>
+                <option value="Magister (S2)">Magister (S2)</option>
+                <option value="Doktor (S3)">Doktor (S3)</option>
+              </select>
+              <div class="err-msg" data-for="Pendidikan Terakhir Ibu/Wali">Field ini wajib diisi.</div>
             </div>
           </div>
+        </div>
 
-          <!-- Data Ibu -->
-          <div>
-            <h2
-              class="text-2xl font-bold text-slate-800 border-b-2 border-tk-orange/20 pb-3 mb-6 flex items-center gap-2">
-              Data Ibu/Wali</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Nama
-                  Ibu/Wali <span class="text-red-500">*</span></label><input type="text" name="Nama Ibu/Wali"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Masukkan Nama Ibu/Wali"></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">Tanggal Lahir
-                  Ibu <span class="text-red-500">*</span></label><input type="text" placeholder="Contoh: 17/08/2015"
-                  name="Tanggal Lahir Ibu"
-                  class="flatpickr-date mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required></div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">No. NIK
-                  Ibu <span class="text-red-500">*</span></label><input type="text" name="No. NIK Ibu"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 3273123456789012" pattern="[0-9]{16}" minlength="16" maxlength="16" title="Harus terdiri dari 16 digit angka"></div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Pekerjaan Ibu/Wali <span class="text-red-500">*</span></label>
-                <select name="Pekerjaan Ibu/Wali" id="pekerjaan_ibu_select" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Pekerjaan --</option>
-                  <option value="Pegawai Negeri Sipil (PNS)">Pegawai Negeri Sipil (PNS)</option>
-                  <option value="TNI/POLRI">TNI/POLRI</option>
-                  <option value="Karyawan Swasta">Karyawan Swasta</option>
-                  <option value="Wiraswasta">Wiraswasta</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-                <div id="pekerjaan_ibu_other_container" class="hidden mt-2">
-                  <input type="text" id="pekerjaan_ibu_other" class="block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" placeholder="Sebutkan Pekerjaan Ibu/Wali Lainnya">
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Penghasilan Ibu/Wali <span class="text-red-500">*</span></label>
-                <select name="Penghasilan Ibu/Wali" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Penghasilan --</option>
-                  <option value="< Rp 3.000.000">&lt; Rp 3.000.000</option>
-                  <option value="Rp 3.000.000 - Rp 5.000.000">Rp 3.000.000 - Rp 5.000.000</option>
-                  <option value="Rp 5.000.000 - Rp 10.000.000">Rp 5.000.000 - Rp 10.000.000</option>
-                  <option value="> Rp 10.000.000">&gt; Rp 10.000.000</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6">
-                <label class="block text-sm font-medium text-slate-700">Pendidikan Terakhir Ibu/Wali <span class="text-red-500">*</span></label>
-                <select name="Pendidikan Terakhir Ibu/Wali" class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white" required>
-                  <option value="" disabled selected>-- Pilih Pendidikan --</option>
-                  <option value="SMA/SMK">SMA/SMK</option>
-                  <option value="Diploma (D1-D4)">Diploma (D1-D4)</option>
-                  <option value="Sarjana (S1)">Sarjana (S1)</option>
-                  <option value="Magister (S2)">Magister (S2)</option>
-                  <option value="Doktor (S3)">Doktor (S3)</option>
-                </select>
-              </div>
-              <div class="sm:col-span-6"><label class="block text-sm font-medium text-slate-700">No. Telepon
-                  Ibu <span class="text-red-500">*</span></label><input type="tel" name="No. Telepon Ibu"
-                  class="mt-1.5 block w-full rounded-lg border-slate-300 shadow-sm focus:border-tk-orange focus:ring-tk-orange sm:text-sm p-2.5 border transition-colors bg-white/50 focus:bg-white"
-                  required placeholder="Contoh: 081234567890" pattern="[0-9]{10,14}" title="Harus terdiri dari 10-14 digit angka"></div>
+        <div class="card wiz-step" data-step-label="Ringkasan">
+          <h2 class="card-title">Ringkasan</h2>
+          <p class="card-sub">Periksa kembali isian Anda sebelum mengirim.</p>
+          <div class="wiz-summary" id="wizSummary"></div>
+        </div>
 
-            </div>
-          </div>
-
-          <div id="alertBox" class="hidden rounded-xl p-4 text-sm font-medium shadow-sm transition-all duration-300">
-          </div>
-
-          <div class="pt-4">
-            <button type="submit" id="submitBtn"
-              class="w-full flex justify-center items-center gap-2 py-4 px-4 border border-transparent rounded-xl shadow-lg text-lg font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-tk-orange transition-all transform hover:-translate-y-0.5">
-              <i class="fa-solid fa-paper-plane"></i>
-              Kirim Pendaftaran
+        <div class="wiz-nav">
+          <button type="button" class="btn-ghost" id="wizPrev">
+            <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+          </button>
+          <div class="wiz-nav-right">
+            <button type="button" class="btn-primary" id="wizNext">
+              Lanjut <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button type="submit" id="submitBtn" class="btn-primary">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran
             </button>
           </div>
+        </div>
         </form>
-      </div>
+      </main>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('leadId')) {
-          document.getElementById('leadId').value = urlParams.get('leadId');
+      var BASE_API = "https://www.emsifa.com/api-wilayah-indonesia/api";
+      var submitBtn = document.getElementById("submitBtn");
+      var alertBox = document.getElementById("alertBox");
+
+      function showAlert(type, icon, message) {
+        alertBox.className = "alert alert-" + type + " show";
+        alertBox.innerHTML =
+          '<i class="fa-solid ' + icon + '"></i><span>' + message + "</span>";
+        alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function hideAlert() {
+        alertBox.className = "alert";
+        alertBox.innerHTML = "";
+      }
+
+      function describeHttpError(status, serverMessage) {
+        if (status === 413) {
+          return "Berkas terlalu besar. Maksimal 5MB per berkas dan 25MB total.";
         }
-        if (urlParams.has('unit')) {
-          document.getElementById('unitTujuan').value = urlParams.get('unit');
+        if (serverMessage && String(serverMessage).trim()) {
+          return serverMessage;
+        }
+        var table = {
+          400: "Data formulir tidak lengkap atau tidak valid. Periksa kembali isian Anda.",
+          401: "Sesi tidak dikenali. Muat ulang halaman lalu kirim ulang.",
+          403: "Server menolak permintaan ini.",
+          404: "Alamat pengiriman tidak ditemukan. Hubungi admin sekolah.",
+          405: "Metode pengiriman tidak diizinkan.",
+          408: "Permintaan kehabisan waktu sebelum sampai ke server. Coba lagi.",
+          415: "Format berkas tidak didukung. Gunakan PDF atau gambar.",
+          422: "Data tidak dapat diproses server. Periksa kembali isian Anda.",
+          429: "Terlalu banyak pengiriman dalam waktu singkat. Tunggu sebentar lalu coba lagi.",
+          500: "Terjadi kesalahan di server. Coba lagi beberapa saat lagi.",
+          502: "Server sementara tidak dapat dijangkau. Coba lagi beberapa saat lagi.",
+          503: "Layanan sedang penuh. Coba lagi beberapa saat lagi.",
+          504: "Server melebihi batas waktu memproses. Coba lagi, atau kurangi ukuran berkas.",
+        };
+        return (
+          table[status] ||
+          "Server mengembalikan kode " + status + ". Coba lagi beberapa saat lagi."
+        );
+      }
+
+      function networkErrorMessage() {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          return "Tidak ada koneksi internet. Sambungkan kembali lalu kirim ulang.";
+        }
+        return "Tidak dapat terhubung ke server. Periksa koneksi Anda lalu coba lagi.";
+      }
+
+      function setupLainnyaSelect(selectId, inputId, containerId, fieldName) {
+        var selectEl = document.getElementById(selectId);
+        var inputEl = document.getElementById(inputId);
+        var containerEl = document.getElementById(containerId);
+        if (!selectEl || !inputEl || !containerEl) return;
+
+        selectEl.addEventListener("change", function (e) {
+          if (e.target.value === "Lainnya") {
+            selectEl.removeAttribute("name");
+            inputEl.setAttribute("name", fieldName);
+            inputEl.setAttribute("required", "required");
+            containerEl.classList.remove("hide");
+          } else {
+            selectEl.setAttribute("name", fieldName);
+            inputEl.removeAttribute("name");
+            inputEl.removeAttribute("required");
+            containerEl.classList.add("hide");
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        flatpickr(".flatpickr-date", {
+          dateFormat: "d/m/Y",
+          locale: "id",
+          allowInput: true,
+        });
+
+        var params = new URLSearchParams(window.location.search);
+        if (params.has("leadId")) document.getElementById("leadId").value = params.get("leadId");
+        if (params.has("unit")) document.getElementById("unitTujuan").value = params.get("unit");
+
+        setupLainnyaSelect("jenis_tinggal_select", "jenis_tinggal_other", "jenis_tinggal_other_container", "Jenis Tinggal");
+        setupLainnyaSelect("kebutuhan_khusus_select", "kebutuhan_khusus_other", "kebutuhan_khusus_other_container", "Berkebutuhan Khusus");
+        setupLainnyaSelect("pekerjaan_ayah_select", "pekerjaan_ayah_other", "pekerjaan_ayah_other_container", "Pekerjaan Ayah/Wali");
+        setupLainnyaSelect("pekerjaan_ibu_select", "pekerjaan_ibu_other", "pekerjaan_ibu_other_container", "Pekerjaan Ibu/Wali");
+
+        var form = document.getElementById("registrationForm");
+        var draftKey = "tk_form_draft";
+        var skipDraft = ["Provinsi", "Kab/Kota", "Kecamatan", "Kelurahan"];
+
+        if (form) {
+          var savedDraft = localStorage.getItem(draftKey);
+          if (savedDraft) {
+            try {
+              var draftData = JSON.parse(savedDraft);
+              Object.keys(draftData).forEach(function (key) {
+                var nodes = form.querySelectorAll('[name="' + key + '"]');
+                if (!nodes.length) return;
+                if (skipDraft.indexOf(key) !== -1) return;
+                var input = nodes[0];
+                if (input.type === "radio" || input.type === "checkbox") {
+                  nodes.forEach(function (r) {
+                    if (r.value === draftData[key]) r.checked = true;
+                  });
+                } else if (input.tagName === "SELECT" || input.type !== "file") {
+                  input.value = draftData[key];
+                  input.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+              });
+            } catch (e) {}
+          }
+
+          function saveDraft() {
+            var draftData = {};
+            var formData = new FormData(form);
+            formData.forEach(function (value, key) {
+              var input = form.querySelector('[name="' + key + '"]');
+              if (input && input.type !== "file" && skipDraft.indexOf(key) === -1) {
+                draftData[key] = value;
+              }
+            });
+            localStorage.setItem(draftKey, JSON.stringify(draftData));
+          }
+          form.addEventListener("input", saveDraft);
+          form.addEventListener("change", saveDraft);
         }
 
-        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const form = e.target;
-          const submitBtn = document.getElementById('submitBtn');
-          const alertBox = document.getElementById('alertBox');
+        if (form) {
+          form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            hideAlert();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
 
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
-          alertBox.classList.add('hidden');
-
-          // Check File Sizes (5MB Limit)
-          const fileInputs = form.querySelectorAll('input[type="file"]');
-          for (const input of fileInputs) {
-            if (input.files && input.files[0]) {
-              if (input.files[0].size > 5 * 1024 * 1024) {
-                alertBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-2"></i>Ukuran file ' + input.files[0].name + ' terlalu besar. Maksimal 5MB.';
-                alertBox.className = 'mt-6 rounded-xl p-4 text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200';
-                alertBox.classList.remove('hidden');
+            var fileInputs = form.querySelectorAll('input[type="file"]');
+            for (var i = 0; i < fileInputs.length; i++) {
+              var input = fileInputs[i];
+              if (input.files && input.files[0] && input.files[0].size > 5 * 1024 * 1024) {
+                showAlert("error", "fa-triangle-exclamation", "Ukuran file " + input.files[0].name + " terlalu besar. Maksimal 5MB.");
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran';
-                alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return; // Stop submission
+                return;
               }
             }
-          }
 
-          try {
-            const formData = new FormData(form);
-
-            const response = await fetch('/api/register', {
-              method: 'POST',
-              body: formData,
-            });
-
-            const result = await response.json();
-            if (response.ok) {
-              alertBox.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i>' + (result.message || 'Pendaftaran berhasil dikirim!');
-              alertBox.className = 'mt-6 rounded-xl p-4 text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
-              form.reset();
-              localStorage.removeItem('tk_form_draft'); // Clear draft on success
-            } else {
-              alertBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-2"></i>' + (result.message || 'Terjadi kesalahan.');
-              alertBox.className = 'mt-6 rounded-xl p-4 text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200';
+            var response;
+            try {
+              response = await fetch("/api/register", {
+                method: "POST",
+                body: new FormData(form),
+              });
+            } catch (networkError) {
+              console.error("Gagal menghubungi server:", networkError);
+              showAlert("error", "fa-plug-circle-xmark", networkErrorMessage());
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran';
+              return;
             }
-          } catch (error) {
-            alertBox.innerHTML = '<i class="fa-solid fa-wifi mr-2"></i> Terjadi kesalahan jaringan.';
-            alertBox.className = 'mt-6 rounded-xl p-4 text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200';
-          } finally {
-            alertBox.classList.remove('hidden');
+
+            var raw = "";
+            try {
+              raw = await response.text();
+            } catch (readError) {
+              raw = "";
+            }
+            var result = null;
+            if (raw) {
+              try {
+                result = JSON.parse(raw);
+              } catch (parseError) {
+                result = null;
+              }
+            }
+
+            if (response.ok) {
+              showAlert(
+                "success",
+                "fa-circle-check",
+                (result && result.message) || "Pendaftaran berhasil dikirim!"
+              );
+              form.reset();
+              localStorage.removeItem(draftKey);
+            } else {
+              showAlert(
+                "error",
+                "fa-triangle-exclamation",
+                describeHttpError(response.status, result && result.message)
+              );
+            }
+
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran';
-            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        });
-        // Dynamic Lainnya Logic
-        function setupLainnyaSelect(selectId, inputId, containerId, fieldName) {
-          const selectEl = document.getElementById(selectId);
-          const inputEl = document.getElementById(inputId);
-          const containerEl = document.getElementById(containerId);
-          if (!selectEl || !inputEl || !containerEl) return;
-
-          selectEl.addEventListener('change', (e) => {
-            if (e.target.value === 'Lainnya') {
-              selectEl.removeAttribute('name');
-              inputEl.setAttribute('name', fieldName);
-              inputEl.setAttribute('required', 'required');
-              containerEl.classList.remove('hidden');
-            } else {
-              selectEl.setAttribute('name', fieldName);
-              inputEl.removeAttribute('name');
-              inputEl.removeAttribute('required');
-              containerEl.classList.add('hidden');
-            }
           });
         }
 
-        setupLainnyaSelect('jenis_tinggal_select', 'jenis_tinggal_other', 'jenis_tinggal_other_container', 'Jenis Tinggal');
-        setupLainnyaSelect('kebutuhan_khusus_select', 'kebutuhan_khusus_other', 'kebutuhan_khusus_other_container', 'Berkebutuhan Khusus');
+        initLocation();
       });
-    </script>
-  </div> <!-- End Scrollable Content Wrapper -->
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      flatpickr(".flatpickr-date", {
-        dateFormat: "d/m/Y",
-        locale: "id",
-        allowInput: true
-      });
-      // Dynamic Lainnya Logic
-      function setupLainnyaSelect(selectId, inputId, containerId, fieldName) {
-        const selectEl = document.getElementById(selectId);
-        const inputEl = document.getElementById(inputId);
-        const containerEl = document.getElementById(containerId);
-        if (!selectEl || !inputEl || !containerEl) return;
 
-        selectEl.addEventListener('change', (e) => {
-          if (e.target.value === 'Lainnya') {
-            selectEl.removeAttribute('name');
-            inputEl.setAttribute('name', fieldName);
-            inputEl.setAttribute('required', 'required');
-            containerEl.classList.remove('hidden');
-          } else {
-            selectEl.setAttribute('name', fieldName);
-            inputEl.removeAttribute('name');
-            inputEl.removeAttribute('required');
-            containerEl.classList.add('hidden');
+      async function initLocation() {
+        var provSelect = document.getElementById("provinsi");
+        var kotaSelect = document.getElementById("kota");
+        var kecSelect = document.getElementById("kecamatan");
+        var kelSelect = document.getElementById("kelurahan");
+        if (!provSelect) return;
+
+        function fetchAPI(url) {
+          return fetch(url).then(function (res) {
+            return res.json();
+          });
+        }
+
+        function populateSelect(select, data) {
+          select.innerHTML = '<option value="" disabled selected>-- Pilih --</option>';
+          if (data) {
+            data.forEach(function (item) {
+              var opt = document.createElement("option");
+              opt.value = item.name;
+              opt.setAttribute("data-id", item.id);
+              opt.textContent = item.name;
+              select.appendChild(opt);
+            });
           }
-        });
-      }
+          select.disabled = !data;
+        }
 
-      setupLainnyaSelect('jenis_tinggal_select', 'jenis_tinggal_other', 'jenis_tinggal_other_container', 'Jenis Tinggal');
-      setupLainnyaSelect('kebutuhan_khusus_select', 'kebutuhan_khusus_other', 'kebutuhan_khusus_other_container', 'Berkebutuhan Khusus');
-    });
-  </script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const BASE_API = 'https://www.emsifa.com/api-wilayah-indonesia/api';
-
-      const provSelect = document.getElementById('provinsi');
-      const kotaSelect = document.getElementById('kota');
-      const kecSelect = document.getElementById('kecamatan');
-      const kelSelect = document.getElementById('kelurahan');
-
-      // Load Provinces
-      fetch(`${BASE_API}/provinces.json`)
-        .then(res => res.json())
-        .then(data => {
-          provSelect.innerHTML = '<option value="" disabled selected>-- Pilih Provinsi --</option>';
-          data.forEach(prov => {
-            provSelect.innerHTML += `<option value="${prov.name}" data-id="${prov.id}">${prov.name}</option>`;
+        function toTextInputs() {
+          [provSelect, kotaSelect, kecSelect, kelSelect].forEach(function (select) {
+            if (!select) return;
+            var input = document.createElement("input");
+            input.type = "text";
+            input.name = select.name;
+            input.className = "input";
+            input.placeholder = "Ketik manual " + select.name;
+            input.required = true;
+            select.parentNode.replaceChild(input, select);
           });
-        });
+        }
 
-      provSelect.addEventListener('change', (e) => {
-        const id = e.target.options[e.target.selectedIndex].getAttribute('data-id');
-        kotaSelect.disabled = false;
-        kecSelect.disabled = true;
-        kelSelect.disabled = true;
-        kotaSelect.innerHTML = '<option value="" disabled selected>-- Memuat Kab/Kota --</option>';
-        kecSelect.innerHTML = '<option value="" disabled selected>-- Pilih Kab/Kota Dahulu --</option>';
-        kelSelect.innerHTML = '<option value="" disabled selected>-- Pilih Kecamatan Dahulu --</option>';
+        var provData = null;
+        try {
+          provData = await fetchAPI(BASE_API + "/provinces.json");
+        } catch (e) {
+          provData = null;
+        }
 
-        fetch(`${BASE_API}/regencies/${id}.json`)
-          .then(res => res.json())
-          .then(data => {
-            kotaSelect.innerHTML = '<option value="" disabled selected>-- Pilih Kab/Kota --</option>';
-            data.forEach(kota => {
-              kotaSelect.innerHTML += `<option value="${kota.name}" data-id="${kota.id}">${kota.name}</option>`;
-            });
-          });
-      });
+        if (!provData) {
+          toTextInputs();
+          return;
+        }
 
-      kotaSelect.addEventListener('change', (e) => {
-        const id = e.target.options[e.target.selectedIndex].getAttribute('data-id');
-        kecSelect.disabled = false;
-        kelSelect.disabled = true;
-        kecSelect.innerHTML = '<option value="" disabled selected>-- Memuat Kecamatan --</option>';
-        kelSelect.innerHTML = '<option value="" disabled selected>-- Pilih Kecamatan Dahulu --</option>';
+        populateSelect(provSelect, provData);
 
-        fetch(`${BASE_API}/districts/${id}.json`)
-          .then(res => res.json())
-          .then(data => {
-            kecSelect.innerHTML = '<option value="" disabled selected>-- Pilih Kecamatan --</option>';
-            data.forEach(kec => {
-              kecSelect.innerHTML += `<option value="${kec.name}" data-id="${kec.id}">${kec.name}</option>`;
-            });
-          });
-      });
-
-      kecSelect.addEventListener('change', (e) => {
-        const id = e.target.options[e.target.selectedIndex].getAttribute('data-id');
-        kelSelect.disabled = false;
-        kelSelect.innerHTML = '<option value="" disabled selected>-- Memuat Kelurahan --</option>';
-
-        fetch(`${BASE_API}/villages/${id}.json`)
-          .then(res => res.json())
-          .then(data => {
-            kelSelect.innerHTML = '<option value="" disabled selected>-- Pilih Kelurahan --</option>';
-            data.forEach(kel => {
-              kelSelect.innerHTML += `<option value="${kel.name}" data-id="${kel.id}">${kel.name}</option>`;
-            });
-          });
-      });
-      // Dynamic Lainnya Logic
-      function setupLainnyaSelect(selectId, inputId, containerId, fieldName) {
-        const selectEl = document.getElementById(selectId);
-        const inputEl = document.getElementById(inputId);
-        const containerEl = document.getElementById(containerId);
-        if (!selectEl || !inputEl || !containerEl) return;
-
-        selectEl.addEventListener('change', (e) => {
-          if (e.target.value === 'Lainnya') {
-            selectEl.removeAttribute('name');
-            inputEl.setAttribute('name', fieldName);
-            inputEl.setAttribute('required', 'required');
-            containerEl.classList.remove('hidden');
-          } else {
-            selectEl.setAttribute('name', fieldName);
-            inputEl.removeAttribute('name');
-            inputEl.removeAttribute('required');
-            containerEl.classList.add('hidden');
-          }
-        });
-      }
-
-      setupLainnyaSelect('jenis_tinggal_select', 'jenis_tinggal_other', 'jenis_tinggal_other_container', 'Jenis Tinggal');
-      setupLainnyaSelect('kebutuhan_khusus_select', 'kebutuhan_khusus_other', 'kebutuhan_khusus_other_container', 'Berkebutuhan Khusus');
-      setupLainnyaSelect('pekerjaan_ayah_select', 'pekerjaan_ayah_other', 'pekerjaan_ayah_other_container', 'Pekerjaan Ayah/Wali');
-      setupLainnyaSelect('pekerjaan_ibu_select', 'pekerjaan_ibu_other', 'pekerjaan_ibu_other_container', 'Pekerjaan Ibu/Wali');
-
-      // Auto-save Logic
-      const formElement = document.getElementById('registrationForm');
-      if (formElement) {
-        // Restore
-        const savedDraft = localStorage.getItem('tk_form_draft');
-        if (savedDraft) {
+        provSelect.addEventListener("change", async function (e) {
+          var id = e.target.options[e.target.selectedIndex].getAttribute("data-id") || e.target.value;
+          kotaSelect.disabled = true;
+          kecSelect.disabled = true;
+          kelSelect.disabled = true;
           try {
-            const draftData = JSON.parse(savedDraft);
-            for (const [key, value] of Object.entries(draftData)) {
-              const inputs = formElement.querySelectorAll(`[name="${key}"]`);
-              if (inputs.length > 0) {
-                // Ignore address dropdowns for auto-restore to avoid race conditions
-                if (['Provinsi', 'Kab/Kota', 'Kecamatan', 'Kelurahan'].includes(key)) continue;
-                
-                const input = inputs[0];
-                if (input.type === 'radio' || input.type === 'checkbox') {
-                  inputs.forEach(r => {
-                    if (r.value === value) r.checked = true;
-                  });
-                } else if (input.tagName === 'SELECT' || input.type !== 'file') {
-                  input.value = value;
-                  // Trigger change so Lainnya popups activate automatically
-                  input.dispatchEvent(new Event('change', { bubbles: true }));
-                }
-              }
-            }
-          } catch(e) {}
-        }
-
-        // Save on input/change
-        formElement.addEventListener('input', saveDraft);
-        formElement.addEventListener('change', saveDraft);
-
-        function saveDraft() {
-          const draftData = {};
-          const formData = new FormData(formElement);
-          for (const [key, value] of formData.entries()) {
-            const input = formElement.querySelector(`[name="${key}"]`);
-            // Skip files and address dropdowns
-            if (input && input.type !== 'file' && !['Provinsi', 'Kab/Kota', 'Kecamatan', 'Kelurahan'].includes(key)) {
-              draftData[key] = value;
-            }
+            var data = await fetchAPI(BASE_API + "/regencies/" + id + ".json");
+            populateSelect(kotaSelect, data);
+          } catch (err) {
+            populateSelect(kotaSelect, null);
           }
-          localStorage.setItem('tk_form_draft', JSON.stringify(draftData));
-        }
-      }
-    });
-  </script>
-</body>
+        });
 
+        kotaSelect.addEventListener("change", async function (e) {
+          var id = e.target.options[e.target.selectedIndex].getAttribute("data-id") || e.target.value;
+          kecSelect.disabled = true;
+          kelSelect.disabled = true;
+          try {
+            var data = await fetchAPI(BASE_API + "/districts/" + id + ".json");
+            populateSelect(kecSelect, data);
+          } catch (err) {
+            populateSelect(kecSelect, null);
+          }
+        });
+
+        kecSelect.addEventListener("change", async function (e) {
+          var id = e.target.options[e.target.selectedIndex].getAttribute("data-id") || e.target.value;
+          kelSelect.disabled = true;
+          try {
+            var data = await fetchAPI(BASE_API + "/villages/" + id + ".json");
+            populateSelect(kelSelect, data);
+          } catch (err) {
+            populateSelect(kelSelect, null);
+          }
+        });
+      }
+    </script>
+    <script src="assets/form-wizard.js"></script>
+  </body>
 </html>

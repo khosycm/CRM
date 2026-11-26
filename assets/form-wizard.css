@@ -1,0 +1,285 @@
+/* ============================================================
+   Form wizard (langkah demi langkah) - dibagi bersama oleh
+   form-daycare/tk/sd/sma/smp. Namespace .wiz-* agar tidak
+   bentrok dengan CSS inline tiap form. Token mengikuti :root
+   yang sudah ada di tiap form (aksen mustard, hairline, dll).
+   ============================================================ */
+
+.wiz-step {
+  display: none;
+}
+.wiz-step.is-active {
+  display: block;
+}
+
+/* ---- header stepper ---- */
+.wiz-stepper {
+  margin: 0 0 24px;
+}
+.wiz-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.wiz-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.wiz-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--muted);
+}
+.wiz-item-btn:disabled {
+  cursor: default;
+}
+.wiz-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.wiz-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: inherit;
+}
+.wiz-item-btn.is-done .wiz-num {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft-border);
+  color: var(--accent-ring);
+}
+.wiz-item-btn.is-done .wiz-label {
+  color: var(--body);
+}
+.wiz-item-btn.is-active {
+  color: var(--ink);
+}
+.wiz-item-btn.is-active .wiz-num {
+  background: var(--accent);
+  border-color: var(--accent-ring);
+  color: var(--on-accent);
+}
+
+.wiz-progress {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.wiz-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.wiz-status {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---- navigasi bawah ---- */
+.wiz-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px 0;
+  background: var(--canvas);
+  border-top: 1px solid var(--hairline);
+}
+.wiz-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.wiz-nav [hidden] {
+  display: none !important;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  min-height: 48px;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn-ghost:hover {
+  background: var(--surface-soft);
+  border-color: var(--muted);
+}
+.btn-ghost:active {
+  background: var(--accent-soft);
+}
+
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible,
+.wiz-item-btn:focus-visible,
+.wiz-summary-edit:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+.wiz-step-title {
+  scroll-margin-top: 16px;
+}
+.wiz-step-title:focus {
+  outline: none;
+}
+
+/* ---- ringkasan ---- */
+.wiz-summary {
+  margin-top: 4px;
+}
+.wiz-summary-group {
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+}
+.wiz-summary-group:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.wiz-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.wiz-summary-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.wiz-summary-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--accent-ring);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wiz-summary-edit:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft-border);
+}
+.wiz-summary-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 40%) 1fr;
+  gap: 2px 16px;
+  padding: 5px 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.wiz-summary-label {
+  color: var(--muted);
+}
+.wiz-summary-value {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.wiz-summary-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .wiz-list {
+    gap: 8px;
+  }
+  .wiz-label {
+    display: none;
+  }
+  .wiz-item {
+    flex: 0 0 auto;
+  }
+  .wiz-item-btn {
+    justify-content: center;
+  }
+  .wiz-nav {
+    flex-wrap: wrap;
+  }
+  .wiz-nav-right {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+  .wiz-nav .btn-primary {
+    flex: 1 1 0;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .wiz-nav .btn-ghost {
+    flex: 1 1 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .wiz-summary-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .wiz-summary-label {
+    font-weight: 500;
+    color: var(--body);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiz-progress-fill {
+    transition: none;
+  }
+}
