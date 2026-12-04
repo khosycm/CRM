@@ -118,9 +118,20 @@ export default async function handler(req, res) {
     if (!initResponse.ok) {
       const errorBody = await initResponse.text();
       console.error('Drive upload session failed:', initResponse.status, errorBody);
+
+      let detail = '';
+      try {
+        const parsed = JSON.parse(errorBody);
+        if (parsed && parsed.error && parsed.error.message) {
+          detail = ': ' + parsed.error.message;
+        }
+      } catch (parseError) {
+        detail = '';
+      }
+
       return res.status(502).json({
         status: 'error',
-        message: 'Gagal menyiapkan upload ke Google Drive (status ' + initResponse.status + ').'
+        message: 'Gagal menyiapkan upload ke Google Drive (status ' + initResponse.status + ')' + (detail || '.')
       });
     }
 

@@ -1,10 +1,12 @@
-/* Upload berkas formulir langsung ke Google Drive dari browser.
-   Server hanya membuat sesi upload, sehingga body request ke Vercel tetap
-   kecil dan tidak terkena limit 4.5 MB. */
+/* Upload berkas formulir ke Google Drive lewat potongan kecil.
+   Browser mengirim potongan (maks 3 MB) ke API kita, lalu server meneruskan
+   ke sesi resumable Google Drive. Body request ke Vercel tetap kecil dan
+   Google Drive tidak perlu diakses langsung dari browser. */
 (function () {
   "use strict";
 
   var MAX_FILE_SINGLE = 5 * 1024 * 1024;
+  var CHUNK_SIZE = 3 * 1024 * 1024;
 
   function uploadError(message) {
     var error = new Error(message);
@@ -50,57 +52,71 @@
     return data.uploadUrl;
   }
 
-  async function uploadOne(file, payload) {
+  async function sendChunk(uploadUrl, file, offset, mimeType) {
+    var end = Math.min(offset + CHUNK_SIZE, file.size);
+    var chunk = file.slice(offset, end);
+
+    var formData = new FormData();
+    formData.append("uploadUrl", uploadUrl);
+    formData.append("offset", String(offset));
+    formData.append("totalSize", String(file.size));
+    formData.append("mimeType", mimeType);
+    formData.append("chunk", chunk, "chunk.bin");
+
+    var response;
+    try {
+      response = await fetch("/api/drive-upload-chunk", {
+        method: "POST",
+        body: formData,
+      });
+    } catch (networkError) {
+      console.error("Chunk upload request failed:", networkError);
+      throw uploadError('Upload berkas "' + file.name + '" gagal saat mengirim potongan data. Periksa koneksi internet lalu coba lagi.');
+    }
+
+    var data = await readJson(response);
+    if (!response.ok || !data) {
+      var message = data && data.message
+        ? data.message
+        : "Gagal mengunggah potongan berkas (status " + response.status + ").";
+      throw uploadError(message);
+    }
+
+    return data;
+  }
+
+  async function uploadInChunks(file, payload) {
     var uploadUrl = await createUploadSession(payload);
-    var contentType = file.type || "application/octet-stream";
+    var mimeType = payload.mimeType || file.type || "application/octet-stream";
     var offset = 0;
     var attempts = 0;
 
-    while (attempts < 5) {
+    while (attempts < 20) {
       attempts += 1;
 
-      var chunk = offset === 0 ? file : file.slice(offset);
-      var end = offset + chunk.size;
-      var response;
-
-      try {
-        response = await fetch(uploadUrl, {
-          method: "PUT",
-          headers: {
-            "Content-Type": contentType,
-            "Content-Range": "bytes " + offset + "-" + (end - 1) + "/" + file.size,
-            "X-Upload-Content-Type": contentType,
-          },
-          body: chunk,
-        });
-      } catch (networkError) {
-        throw uploadError('Upload berkas "' + file.name + '" gagal. Periksa koneksi internet lalu coba lagi.');
+      if (offset >= file.size) {
+        throw uploadError('Upload berkas "' + file.name + '" belum selesai diproses Google Drive. Coba kirim ulang.');
       }
 
-      if (response.status === 308) {
-        var range = response.headers.get("Range");
-        var match = range ? range.match(/(\d+)\s*$/) : null;
-        var nextOffset = match ? parseInt(match[1], 10) + 1 : 0;
-        if (!match || nextOffset <= offset) {
+      var data = await sendChunk(uploadUrl, file, offset, mimeType);
+
+      if (data.status === "complete") {
+        if (!data.file || !data.file.id) {
+          throw uploadError('Google Drive tidak mengembalikan ID berkas untuk "' + file.name + '".');
+        }
+        return data.file;
+      }
+
+      if (data.status === "incomplete") {
+        var nextOffset = Number(data.nextOffset);
+        if (!Number.isFinite(nextOffset) || nextOffset <= offset) {
           throw uploadError('Upload berkas "' + file.name + '" terhenti dan tidak bisa dilanjutkan. Coba kirim ulang.');
         }
         offset = nextOffset;
         continue;
       }
 
-      var data = await readJson(response);
-      if (!response.ok) {
-        var detail = data && data.error && data.error.message ? ": " + data.error.message : ".";
-        throw uploadError('Upload berkas "' + file.name + '" gagal (status ' + response.status + ')' + detail);
-      }
-
-      var id = data && data.id ? String(data.id) : "";
-      var link = data && data.webViewLink ? String(data.webViewLink) : "";
-      if (!id) {
-        throw uploadError('Google Drive tidak mengembalikan ID berkas untuk "' + file.name + '".');
-      }
-
-      return { id: id, link: link || "https://drive.google.com/file/d/" + id + "/view" };
+      throw uploadError('Status upload tidak dikenal untuk berkas "' + file.name + '".');
     }
 
     throw uploadError('Upload berkas "' + file.name + '" gagal setelah beberapa percobaan. Coba kirim ulang.');
@@ -142,7 +158,7 @@
       onProgress(i + 1, jobs.length, job.file.name);
 
       var fileName = (leadId ? leadId + "_" : "") + job.input.name + "_" + job.file.name;
-      job.result = await uploadOne(job.file, {
+      job.result = await uploadInChunks(job.file, {
         formType: formType,
         unitTujuan: unitTujuan,
         fileName: fileName,
