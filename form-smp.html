@@ -1017,6 +1017,7 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="assets/drive-upload.js"></script>
     <script>
       $(function () {
         var $form = $("#registrationForm");
@@ -1050,11 +1051,11 @@
         }
 
         function describeHttpError(status, serverMessage) {
-          if (status === 413) {
-            return "Berkas terlalu besar. Maksimal 5MB per berkas dan 25MB total.";
-          }
           if (serverMessage && String(serverMessage).trim()) {
             return serverMessage;
+          }
+          if (status === 413) {
+            return "Permintaan terlalu besar. Periksa ukuran berkas lalu coba lagi.";
           }
           var table = {
             400: "Data formulir tidak lengkap atau tidak valid. Periksa kembali isian Anda.",
@@ -1194,9 +1195,16 @@
             return;
           }
 
-          var formData = new FormData(this);
-
-          fetch("/api/register", { method: "POST", body: formData })
+          window.uploadFormFilesToDrive(this, {
+            formType: "SMP",
+            onProgress: function (done, total) {
+              $submitBtn.html('<i class="fa-solid fa-spinner fa-spin"></i> Mengunggah berkas ' + done + '/' + total + '...');
+            },
+          })
+            .then(function (formData) {
+              $submitBtn.html('<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...');
+              return fetch("/api/register", { method: "POST", body: formData });
+            })
             .then(function (response) {
               return response.text().then(function (raw) {
                 var result = null;
@@ -1229,8 +1237,11 @@
               }
             })
             .catch(function (error) {
-              console.error("Gagal menghubungi server:", error);
-              showAlert("error", "fa-plug-circle-xmark", networkErrorMessage());
+              console.error("Gagal mengirim formulir:", error);
+              var errorMessage = error && error.isUploadError
+                ? error.message
+                : networkErrorMessage();
+              showAlert("error", "fa-plug-circle-xmark", errorMessage);
             })
             .finally(function () {
               $submitBtn

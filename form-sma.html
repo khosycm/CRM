@@ -764,6 +764,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+    <script src="assets/drive-upload.js"></script>
     <script>
       var submitBtn = document.getElementById("submitBtn");
       var alertBox = document.getElementById("alertBox");
@@ -781,11 +782,11 @@
       }
 
       function describeHttpError(status, serverMessage) {
-        if (status === 413) {
-          return "Berkas terlalu besar. Maksimal 5MB per berkas dan 25MB total.";
-        }
         if (serverMessage && String(serverMessage).trim()) {
           return serverMessage;
+        }
+        if (status === 413) {
+          return "Permintaan terlalu besar. Periksa ukuran berkas lalu coba lagi.";
         }
         var table = {
           400: "Data formulir tidak lengkap atau tidak valid. Periksa kembali isian Anda.",
@@ -992,13 +993,23 @@
 
           var response;
           try {
+            var formData = await window.uploadFormFilesToDrive(form, {
+              formType: "SMA",
+              onProgress: function (done, total) {
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengunggah berkas ' + done + '/' + total + '...';
+              },
+            });
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
             response = await fetch("/api/register", {
               method: "POST",
-              body: new FormData(form),
+              body: formData,
             });
-          } catch (networkError) {
-            console.error("Gagal menghubungi server:", networkError);
-            showAlert("error", "fa-plug-circle-xmark", networkErrorMessage());
+          } catch (submitError) {
+            console.error("Gagal mengirim formulir:", submitError);
+            var errorMessage = submitError && submitError.isUploadError
+              ? submitError.message
+              : networkErrorMessage();
+            showAlert("error", "fa-plug-circle-xmark", errorMessage);
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran';
             return;

@@ -30,15 +30,19 @@ export default async function handler(req, res) {
 
   const form = formidable({ 
     multiples: true,
-    maxFileSize: 5 * 1024 * 1024, // 5MB limit
+    maxFileSize: 5 * 1024 * 1024, // 5MB limit per file
+    maxTotalFileSize: 25 * 1024 * 1024, // 25MB total for the legacy server-side upload path
   });
 
   form.parse(req, async (err, fields, files) => {
     if (err) {
       console.error('Error parsing form data:', err);
-      // Check if it's a file size error
-      if (err.code === 1009 || err.message.includes('maxFileSize')) {
-        return res.status(413).json({ status: 'error', message: 'Ukuran file terlalu besar. Maksimal 5MB.' });
+      // Formidable 1009 = total size exceeded, 1016 = one file exceeded the per-file limit.
+      if (err.code === 1009) {
+        return res.status(413).json({ status: 'error', message: 'Total ukuran berkas melebihi batas yang diizinkan.' });
+      }
+      if (err.code === 1016 || err.message.includes('maxFileSize')) {
+        return res.status(413).json({ status: 'error', message: 'Ukuran satu berkas melebihi batas 5 MB.' });
       }
       return res.status(500).json({ status: 'error', message: 'Form parsing failed' });
     }
@@ -131,6 +135,18 @@ export default async function handler(req, res) {
         }
       };
 
+      // Files uploaded directly from the browser arrive as <field>__id / <field>__link.
+      const directUploadIds = [];
+      const resolveUploadedFile = async (fileKey, label) => {
+        const directId = String(cleanFields[fileKey + '__id'] || '').trim();
+        const directLink = String(cleanFields[fileKey + '__link'] || '').trim();
+        if (directId) {
+          directUploadIds.push(directId);
+          return directLink || `https://drive.google.com/file/d/${directId}/view`;
+        }
+        return await uploadFile(fileKey, label);
+      };
+
       // Handle Schemas
       let range = '';
       let rowRecord = [];
@@ -187,10 +203,10 @@ export default async function handler(req, res) {
         ];
       } else if (formType === 'TK') {
         range = 'Form TK!A1';
-        const kkLink = await uploadFile('Kartu Keluarga', 'KK');
-        const aktaLink = await uploadFile('Akta Kelahiran', 'Akta');
-        const ktpAyahLink = await uploadFile('KTP Ayah', 'KTP_Ayah');
-        const ktpIbuLink = await uploadFile('KTP Ibu', 'KTP_Ibu');
+        const kkLink = await resolveUploadedFile('Kartu Keluarga', 'KK');
+        const aktaLink = await resolveUploadedFile('Akta Kelahiran', 'Akta');
+        const ktpAyahLink = await resolveUploadedFile('KTP Ayah', 'KTP_Ayah');
+        const ktpIbuLink = await resolveUploadedFile('KTP Ibu', 'KTP_Ibu');
         
         const timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
         
@@ -237,11 +253,11 @@ export default async function handler(req, res) {
         ];
       } else if (formType === 'SMP') {
         range = 'Form SMP!A1';
-        const aktaLink = await uploadFile('Akta Kelahiran', 'Akta');
-        const kkLink = await uploadFile('Kartu Keluarga', 'KK');
-        const rapor5GanjilLink = await uploadFile('Nilai Rapor Kelas 5 Ganjil', 'Rapor5Ganjil');
-        const rapor5GenapLink = await uploadFile('Nilai Rapor Kelas 5 Genap', 'Rapor5Genap');
-        const rapor6GanjilLink = await uploadFile('Nilai Rapor Kelas 6 Ganjil', 'Rapor6Ganjil');
+        const aktaLink = await resolveUploadedFile('Akta Kelahiran', 'Akta');
+        const kkLink = await resolveUploadedFile('Kartu Keluarga', 'KK');
+        const rapor5GanjilLink = await resolveUploadedFile('Nilai Rapor Kelas 5 Ganjil', 'Rapor5Ganjil');
+        const rapor5GenapLink = await resolveUploadedFile('Nilai Rapor Kelas 5 Genap', 'Rapor5Genap');
+        const rapor6GanjilLink = await resolveUploadedFile('Nilai Rapor Kelas 6 Ganjil', 'Rapor6Ganjil');
         
         const timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
         
@@ -273,9 +289,9 @@ export default async function handler(req, res) {
         ];
       } else if (formType === 'SMA') {
         range = 'Form SMA!A1';
-        const aktaLink = await uploadFile('Akta Lahir Siswa', 'Akta');
-        const kkLink = await uploadFile('Kartu Keluarga', 'KK');
-        const fotoLink = await uploadFile('Pas Foto', 'Foto');
+        const aktaLink = await resolveUploadedFile('Akta Lahir Siswa', 'Akta');
+        const kkLink = await resolveUploadedFile('Kartu Keluarga', 'KK');
+        const fotoLink = await resolveUploadedFile('Pas Foto', 'Foto');
         const timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
         rowRecord = [
           leadId, cleanFields['Nama Lengkap'], cleanFields['Nama Panggilan'], cleanFields['Tempat Lahir'],
@@ -302,6 +318,22 @@ export default async function handler(req, res) {
 
       // Convert undefined to empty string to avoid errors with googleapis
       const sanitizedRowRecord = rowRecord.map(val => val === undefined || val === null ? '' : val);
+
+      // Files uploaded directly from the browser are owned by the service account.
+      // Share them so the admin and parents can open the links.
+      if (directUploadIds.length > 0) {
+        await Promise.all(directUploadIds.map(async (fileId) => {
+          try {
+            await drive.permissions.create({
+              fileId,
+              supportsAllDrives: true,
+              requestBody: { role: 'reader', type: 'anyone' },
+            });
+          } catch (permissionErr) {
+            console.error(`Failed to share uploaded file ${fileId}:`, permissionErr);
+          }
+        }));
+      }
 
       // Append to sheet
       await sheets.spreadsheets.values.append({
